@@ -436,9 +436,5 @@ const { copy, copied } = useClipboard()
         </Motion>
       </template>
     </UPageCTA>
-    <div
-      id="contact"
-      class="sr-only"
-    />
   </div>
 </template>

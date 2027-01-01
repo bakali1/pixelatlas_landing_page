@@ -137,6 +137,7 @@ const tagline = computed(() => t(`Cuisine marocaine raffinée à ${selected.valu
               :message="waMsg"
               :demo="isDemo"
               :label="t('Réserver via WhatsApp', 'Reserve via WhatsApp', 'احجز عبر واتساب')"
+              :validate="() => !!date && !!time && Number.isInteger(guests) && guests >= 1 && guests <= 20 && isFutureInCasablanca(date, time)"
             />
           </div>
           <div class="mt-6 rounded-lg overflow-hidden">

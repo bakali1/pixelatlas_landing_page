@@ -1,24 +1,21 @@
 <script setup lang="ts">
-import { whatsappLink } from '~/composables/useLeads'
-
 const { language } = useLanguage()
 const t = (fr: string, en: string, ar: string) => language.value === 'en' ? en : language.value === 'ar' ? ar : fr
-const props = defineProps<{ phone: string, message: string, demo: boolean, label: string }>()
+const props = defineProps<{ phone: string, message: string, demo: boolean, label: string, validate?: () => boolean }>()
 const openPreview = ref(false)
-const href = computed(() => props.demo ? '#' : whatsappLink(props.phone, props.message))
 function onClick(e: MouseEvent) {
-  if (props.demo) {
-    e.preventDefault()
-    openPreview.value = true
+  e.preventDefault()
+  if (props.validate && !props.validate()) {
+    return
   }
+  openPreview.value = true
 }
 </script>
 
 <template>
   <div>
     <UButton
-      :href="href"
-      target="_blank"
+      type="button"
       color="success"
       icon="i-simple-icons-whatsapp"
       @click="onClick"

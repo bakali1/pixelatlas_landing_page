@@ -9,6 +9,9 @@ onMounted(() => {
 })
 watch(() => selected.value.id, () => {
   showMap.value = false
+  drawerOpen.value = false
+  chosen.value = ''
+  when.value = ''
 })
 const t = (fr: string, en: string, ar: string) => language.value === 'en' ? en : language.value === 'ar' ? ar : fr
 
@@ -153,6 +156,7 @@ function book(s: string) {
               :message="waMsg"
               :demo="isDemo"
               :label="t('Confirmer sur WhatsApp', 'Confirm on WhatsApp', 'تأكيد على واتساب')"
+              :validate="() => !!chosen && !!when && isFutureInCasablanca(when.split('T')[0] || '', when.split('T')[1] || '')"
             />
           </div>
         </template>
