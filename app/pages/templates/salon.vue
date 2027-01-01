@@ -136,10 +136,11 @@ function book(s: string) {
             <h3 class="text-xl font-bold text-error">
               {{ t('Confirmer le RDV', 'Confirm appointment', 'تأكيد الموعد') }}: {{ chosen }}
             </h3>
-            <UInput
+            <input
               v-model="when"
               type="datetime-local"
-            />
+              class="rounded-md border px-3 py-2 w-full"
+            >
             <p
               v-if="!canBook"
               class="text-sm text-error"

@@ -85,12 +85,11 @@ const cityLabel = (c: string) => c === 'all' ? t('Toutes villes', 'All cities', 
           :items="cities.map(c => ({ label: cityLabel(c), value: c }))"
           class="w-48"
         />
-        <UInput
+        <input
           v-model="search"
           :placeholder="t('Rechercher...', 'Search...', 'بحث...')"
-          icon="i-lucide-search"
-          class="flex-1 min-w-[200px]"
-        />
+          class="flex-1 min-w-[200px] rounded-md border px-3 py-2"
+        >
         <UButton
           size="sm"
           variant="ghost"

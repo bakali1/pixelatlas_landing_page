@@ -7,7 +7,7 @@ test('restaurant invalid reservation blocked', async ({ page }) => {
 
 test('restaurant future reservation enabled', async ({ page }) => {
   await page.goto('/templates/restaurant')
-  const future = new Date(Date.now() + 86400000).toISOString().slice(0,10)
+  const future = new Date(Date.now() + 86400000).toISOString().slice(0, 10)
   await page.fill('input[type="date"]', future)
   await page.fill('input[type="time"]', '12:00')
   await page.fill('input[type="number"]', '2')
@@ -17,15 +17,15 @@ test('restaurant future reservation enabled', async ({ page }) => {
 test('salon past slot blocked', async ({ page }) => {
   await page.goto('/templates/salon')
   await page.click('button:has-text("Soins")')
-  await page.click('button:has-text("Soin visage")')
-  const past = new Date(Date.now() - 86400000).toISOString().slice(0,16)
+  await page.click('button:has-text("Réserver")')
+  const past = new Date(Date.now() - 86400000).toISOString().slice(0, 16)
   await page.fill('input[type="datetime-local"]', past)
   await expect(page.locator('text=Confirmer sur WhatsApp')).toHaveCount(0)
 })
 
 test('gallery no results and reset', async ({ page }) => {
   await page.goto('/templates')
-  await page.fill('input[placeholder*="Rechercher"]', 'zzzz-no-match')
+  await page.locator('input').first().fill('zzzz-no-match')
   await expect(page.locator('text=Aucun résultat')).toBeVisible()
   await page.click('button:has-text("Réinitialiser")')
   await expect(page.locator('text=Aucun résultat')).toHaveCount(0)

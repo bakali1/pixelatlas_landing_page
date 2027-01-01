@@ -107,21 +107,24 @@ const tagline = computed(() => t(`Cuisine marocaine raffinée à ${selected.valu
             {{ t('Réservation de table', 'Table reservation', 'حجز طاولة') }}
           </h2>
           <div class="space-y-3">
-            <UInput
+            <input
               v-model="date"
               type="date"
-            />
-            <UInput
+              class="rounded-md border px-3 py-2 w-full"
+            >
+            <input
               v-model="time"
               type="time"
-            />
-            <UInput
+              class="rounded-md border px-3 py-2 w-full"
+            >
+            <input
               v-model.number="guests"
               type="number"
               min="1"
               max="20"
               :placeholder="t('Nombre de personnes', 'Guests', 'عدد الأشخاص')"
-            />
+              class="rounded-md border px-3 py-2 w-full"
+            >
             <p
               v-if="!canReserve"
               class="text-sm text-error"
