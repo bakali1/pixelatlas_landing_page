@@ -7,5 +7,5 @@ export default defineConfig({
     { name: 'newyork', use: { ...devices['Desktop Chrome'], timezoneId: 'America/New_York' } }
   ],
   use: { baseURL: 'http://localhost:3000' },
-  webServer: { command: 'pnpm dev', url: 'http://localhost:3000', reuseExistingServer: true, timeout: 120000 }
+  webServer: { command: 'pnpm preview', url: 'http://localhost:3000', reuseExistingServer: true, timeout: 120000 }
 })
