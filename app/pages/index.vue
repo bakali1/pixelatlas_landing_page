@@ -375,6 +375,7 @@ const { copy, copied } = useClipboard()
          CTA — the final "call to action" block.
          ============================================================ -->
     <UPageCTA
+      id="contact"
       variant="naked"
       :ui="{
         root: 'py-24 sm:py-32',

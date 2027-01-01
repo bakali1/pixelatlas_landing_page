@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useBusinessSwitcher, mapsEmbedUrl } from '~/composables/useLeads'
+import { useBusinessSwitcher, mapsEmbedUrl, isFutureInCasablanca } from '~/composables/useLeads'
 
 const { language } = useLanguage()
 const { selected, isDemo, select } = useBusinessSwitcher()
@@ -31,8 +31,8 @@ const chosen = ref('')
 const when = ref('')
 const canBook = computed(() => {
   if (!chosen.value || !when.value) return false
-  const dt = new Date(when.value)
-  return !Number.isNaN(dt.getTime()) && dt.getTime() > Date.now()
+  const parts = when.value.split('T')
+  return isFutureInCasablanca(parts[0] || '', parts[1] || '')
 })
 const waMsg = computed(() => t(`RDV ${chosen.value} chez ${selected.value.name} le ${when.value}`, `Appointment ${chosen.value} at ${selected.value.name} on ${when.value}`, `موعد ${chosen.value} في ${selected.value.name} يوم ${when.value}`))
 const mapsSrc = computed(() => mapsEmbedUrl(selected.value.mapsUrl))

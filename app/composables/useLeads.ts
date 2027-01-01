@@ -28,6 +28,29 @@ export function whatsappLink(phone: string, message: string = ''): string {
   return message ? `${base}?text=${encodeURIComponent(message)}` : base
 }
 
+export function casablancaOffsetMs(instant: number): number {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Africa/Casablanca',
+    timeZoneName: 'shortOffset'
+  }).formatToParts(new Date(instant))
+  const tz = parts.find(p => p.type === 'timeZoneName')?.value || 'GMT+0'
+  const m = tz.match(/GMT([+-])(\d{1,2})(?::?(\d{2}))?/)
+  if (!m) return 0
+  const sign = (m as RegExpMatchArray)[1] === '-' ? -1 : 1
+  const h = parseInt((m as RegExpMatchArray)[2] || '0', 10)
+  const min = m[3] ? parseInt(m[3], 10) : 0
+  return sign * (h * 60 + min) * 60 * 1000
+}
+
+export function isFutureInCasablanca(dateStr: string, timeStr: string): boolean {
+  if (!dateStr || !timeStr) return false
+  const wallUtc = new Date(`${dateStr}T${timeStr}:00Z`).getTime()
+  if (Number.isNaN(wallUtc)) return false
+  let utc = wallUtc - casablancaOffsetMs(wallUtc)
+  utc = wallUtc - casablancaOffsetMs(utc)
+  return utc > Date.now()
+}
+
 export function mapsEmbedUrl(mapsUrl: string): string {
   const url = (mapsUrl || '').trim()
   if (!url) return ''

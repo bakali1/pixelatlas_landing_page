@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useBusinessSwitcher, mapsEmbedUrl } from '~/composables/useLeads'
+import { useBusinessSwitcher, mapsEmbedUrl, isFutureInCasablanca } from '~/composables/useLeads'
 
 const { language } = useLanguage()
 const { selected, isDemo, select } = useBusinessSwitcher()
@@ -30,8 +30,7 @@ const canReserve = computed(() => {
   if (!date.value || !time.value) return false
   const guestsOk = Number.isInteger(guests.value) && guests.value >= 1 && guests.value <= 20
   if (!guestsOk) return false
-  const dt = new Date(`${date.value}T${time.value}:00+01:00`)
-  return !Number.isNaN(dt.getTime()) && dt.getTime() > Date.now()
+  return isFutureInCasablanca(date.value, time.value)
 })
 const waMsg = computed(() => t(`Réservation pour ${selected.value.name} à ${selected.value.city}. Date: ${date.value} ${time.value}, ${guests.value} pers.`, `Reservation at ${selected.value.name} in ${selected.value.city}. Date: ${date.value} ${time.value}, ${guests.value} guests.`, `حجز في ${selected.value.name} بـ ${selected.value.city}. تاريخ: ${date.value} ${time.value}، ${guests.value} أشخاص.`))
 const mapsSrc = computed(() => mapsEmbedUrl(selected.value.mapsUrl))
