@@ -29,8 +29,13 @@ export function whatsappLink(phone: string, message: string = ''): string {
 }
 
 export function mapsEmbedUrl(mapsUrl: string): string {
-  // Convert maps.google.com/maps?cid=... to embeddable search; fallback to mapsUrl
-  return `https://www.google.com/maps?q=${encodeURIComponent(mapsUrl)}&output=embed`
+  const url = (mapsUrl || '').trim()
+  if (!url) return ''
+  if (url.includes('google.com/maps')) {
+    const sep = url.includes('?') ? '&' : '?'
+    return `${url}${sep}output=embed`
+  }
+  return `https://www.google.com/maps?q=${encodeURIComponent(url)}&output=embed`
 }
 
 export type SafeLead = {
@@ -68,12 +73,13 @@ export function useImportedLeads() {
 
 export function useBusinessSwitcher(defaultLeadId?: string) {
   const importedLeads = useImportedLeads()
-  const allLeads = computed(() => importedLeads.value && importedLeads.value.length ? importedLeads.value : (leads as SafeLead[]))
+  const baseLeads = leads as SafeLead[]
+  const allLeads = computed(() => importedLeads.value && importedLeads.value.length ? importedLeads.value : baseLeads)
   const selectedId = useState<string>('selected-lead', () => defaultLeadId || (allLeads.value[0]?.id ?? ''))
   const selected = computed(() =>
     (allLeads.value.find(l => l.id === selectedId.value) ?? allLeads.value[0]) as SafeLead
   )
-  const isDemo = computed(() => selected.value.id.startsWith('demo-'))
+  const isDemo = computed(() => baseLeads.some(l => l.id === selected.value.id))
   function select(id: string) {
     selectedId.value = id
   }

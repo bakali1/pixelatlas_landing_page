@@ -2,8 +2,14 @@
 import { useBusinessSwitcher, mapsEmbedUrl } from '~/composables/useLeads'
 
 const { language } = useLanguage()
-const { selected, isDemo } = useBusinessSwitcher()
+const { selected, isDemo, select } = useBusinessSwitcher()
 const showMap = ref(false)
+onMounted(() => {
+  select('demo-002')
+})
+watch(() => selected.value.id, () => {
+  showMap.value = false
+})
 const t = (fr: string, en: string, ar: string) => language.value === 'en' ? en : language.value === 'ar' ? ar : fr
 
 const menu = [
