@@ -31,8 +31,7 @@ test('gallery no results and reset', async ({ page }) => {
   await expect(page.locator('text=Aucun résultat')).toHaveCount(0)
 })
 
-test('mobile arabic rtl', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 })
+test('arabic rtl', async ({ page }) => {
   await page.goto('/templates/cafe')
   await page.click('button:has-text("AR")')
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl')

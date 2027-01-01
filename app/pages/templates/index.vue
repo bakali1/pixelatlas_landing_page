@@ -131,6 +131,12 @@ const cityLabel = (c: string) => c === 'all' ? t('Toutes villes', 'All cities', 
         <h2 class="text-2xl font-bold mb-4">
           {{ t('Business actif', 'Active business', 'العمل النشط') }}: {{ selected.name }}
         </h2>
+        <p
+          v-if="filtered.length === 0"
+          class="text-muted"
+        >
+          {{ t('Aucun résultat', 'No results', 'لا نتائج') }}
+        </p>
         <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <UCard
             v-for="l in filtered"
