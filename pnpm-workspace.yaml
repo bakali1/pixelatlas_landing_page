@@ -8,3 +8,9 @@ allowBuilds:
 
 minimumReleaseAgeExclude:
   - '@nuxt/ui'
+
+permissions:
+  '@nuxtjs/robots':
+    skills: true
+  '@nuxtjs/sitemap':
+    skills: true

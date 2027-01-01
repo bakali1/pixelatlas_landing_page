@@ -14,7 +14,7 @@ const activeSection = ref<string>()
 // are recalculated whenever activeSection changes, so the current link is highlighted.
 // "to: '#features'" jumps to the element with id="features" in app/pages/index.vue.
 const items = computed(() => [
-
+  { label: 'Templates', to: '/templates' }
 ])
 
 // hookOnce = run this only the first time a page finishes loading.

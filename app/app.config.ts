@@ -4,9 +4,13 @@
 export default defineAppConfig({
   ui: {
     colors: {
-      primary: 'cyan', // the accent color: buttons, highlights, gradients
+      primary: 'cyan',
+      secondary: 'orange',
+      success: 'emerald',
+      info: 'sky',
       warning: 'amber',
-      neutral: 'slate' // greys used for text, borders and backgrounds
+      error: 'rose',
+      neutral: 'slate'
     },
     button: {
       // `slots` styles a part of every UButton. `base` is the outermost element.

@@ -41,7 +41,15 @@ useSeoMeta({
   title,
   ogTitle: title,
   description,
-  ogDescription: description
+  ogDescription: description,
+  ogType: 'website',
+  ogUrl: 'https://pixelatlas.online/',
+  ogSiteName: 'Pixel Atlas',
+  ogImage: 'https://pixelatlas.online/og-image.png',
+  ogImageWidth: 1200,
+  ogImageHeight: 300,
+  ogImageAlt: title,
+  twitterImage: 'https://pixelatlas.online/og-image.png'
 })
 
 // computed() = a value that recalculates automatically when its inputs change.

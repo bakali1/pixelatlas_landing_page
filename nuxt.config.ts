@@ -9,7 +9,9 @@ export default defineNuxtConfig({
     '@nuxt/content', // reads content/index.yml
     '@nuxt/ui', // the U* component library and theme
     '@vueuse/nuxt', // VueUse helpers such as useClipboard
-    'motion-v/nuxt' // the <Motion> animation component
+    'motion-v/nuxt', // the <Motion> animation component
+    '@nuxtjs/sitemap', // generates /sitemap.xml at build time
+    '@nuxtjs/robots' // generates /robots.txt (and links the sitemap in it)
   ],
 
   devtools: {
@@ -18,6 +20,11 @@ export default defineNuxtConfig({
 
   // Global CSS files. `~/` is a shortcut for the app/ directory in Nuxt 4.
   css: ['~/assets/css/main.css'],
+
+  site: {
+    url: 'https://pixelatlas.online',
+    name: 'Pixel Atlas'
+  },
 
   content: {
     experimental: {
@@ -46,6 +53,10 @@ export default defineNuxtConfig({
   // silently change how the app works.
   compatibilityDate: '2026-06-30',
 
+  nitro: {
+    preset: 'static'
+  },
+
   eslint: {
     config: {
       stylistic: {
@@ -56,10 +67,16 @@ export default defineNuxtConfig({
   },
 
   // Pre-render '/' at build time: the homepage is generated as static HTML,
-  // which is faster to load and better for search engines.
+  // which is faster to load and better for search engines. '/robots.txt' is
+  // pre-rendered for the same reason as the sitemap above: static hosting.
   prerender: {
     routes: [
-      '/'
+      '/',
+      '/robots.txt'
     ]
+  },
+
+  sitemap: {
+    zeroRuntime: true
   }
 })
