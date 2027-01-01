@@ -1,37 +1,25 @@
-# FRENCH VERSION (default language).
-# The English version lives in content/index.en.yml.
-# This file is YAML: indentation creates nesting, and lines starting with # are comments.
-# app/pages/index.vue reads both files and shows the one matching the selected language.
-
-# Tells the app this is the French document. Must stay exactly "fr".
 locale: ar
 
-# Text for browser tabs and social sharing previews (not visible on the page).
 seo:
   title: "Pixel Atlas"
-  description: "Nous concevons et développons des sites web et applications mobiles rapides et modernes pour les entreprises et les indépendants."
+  description: "نصمم ونطور مواقع ويب وتطبيقات جوال سريعة وحديثة للشركات والمستقلين."
 
-title: "Votre projet web,\nentre de bonnes mains."
-description: "Développeurs Frontend et backend Spring indépendants basés au Maroc. nous accompagnons les startups et petites entreprises de l'idée à la mise en ligne, avec un code propre et des délais tenus."
+title: "مشروعك على الويب،\nفي أيدٍ أمينة."
+description: "مطورون مستقلون (Frontend وBackend Spring) مقيمون في المغرب. نرافق الشركات الناشئة والشركات الصغيرة من الفكرة إلى الإطلاق، برمز نظيف ومواعيد محترمة."
 
 hero:
-  # The small pill/badge above the headline.
-  headline: "Disponibles pour de nouvelles missions"
-  # Buttons under the headline. Each item becomes one <UButton>.
-  # "to" is the link destination. Replace the placeholders with your real email/portfolio.
+  headline: "متاحون لمهام جديدة"
   links:
-    - label: "Parlons de votre projet"
+    - label: "لنتحدث عن مشروعك"
       color: primary
       size: xl
       to: "mailto:pixel.4tlas@gmail.com"
-    - label: "Voir mes réalisations"
+    - label: "عرض أعمالي"
       size: xl
       color: neutral
       variant: soft
       to: "#features"
 
-# The fake terminal window. Each line is made of segments so one line
-# can use several colors. "style" must match a key in HeroTerminal.vue.
 terminal:
   lines:
     - segments:
@@ -39,23 +27,21 @@ terminal:
           style: prompt
         - text: "git commit -m "
           style: cmd
-        - text: "\"livraison finale\""
+        - text: "\"التسليم النهائي\""
           style: flag
     - segments:
-        - text: "→ Build terminé en "
+        - text: "→ اكتمل البناء في "
           style: dim
         - text: "340ms"
           style: success
     - segments:
-        - text: "✓ Site en ligne : "
+        - text: "✓ الموقع مفعل: "
           style: success
         - text: "https://votre-projet.com"
           style: url
 
-# Tiny logo row. No clients yet? Showing the tools you work with is just as
-# useful and stays honest. Keep only the ones you actually know well.
 logos:
-  title: "Nos outils de prédilection"
+  title: "أدواتنا المفضلة"
   items:
     - i-simple-icons-vuedotjs
     - i-simple-icons-tailwindcss
@@ -64,56 +50,53 @@ logos:
     - i-simple-icons-springboot
     - i-simple-icons-postgresql
 
-# The "Features" grid. Add as many items as you like — the grid reflows automatically.
 features:
-  headline: "Ce qu'on fait"
-  title: "Un accompagnement de A à Z"
-  description: "Du premier échange à la mise en production, nous nous occupons de tout — vous gardez le contrôle."
+  headline: "ما نقوم به"
+  title: "مرافقة من الألف إلى الياء"
+  description: "من أول تبادل إلى الإطلاق، نهتم بكل شيء — وتبقى أنت مسيطرا."
   items:
     - icon: i-lucide-code
-      title: "Développement web"
-      description: "Sites vitrines, boutiques en ligne et applications sur mesure avec Nuxt et Vue."
+      title: "تطوير الويب"
+      description: "مواقع تعريفية، متاجر إلكترونية وتطبيقات مخصصة بـ Nuxt وVue."
     - icon: i-lucide-palette
-      title: "Design & interface"
-      description: "Des pages claires, responsive et accessibles, fidèles à votre identité."
+      title: "التصميم والواجهة"
+      description: "صفحات واضحة، متجاوبة ومتاحة، وفيδة لهويتك."
     - icon: i-lucide-gauge
-      title: "Performance"
-      description: "Chargement rapide, bonnes pratiques SEO et Core Web Vitals au vert."
+      title: "الأداء"
+      description: "تحميل سريع، أفضل ممارسات SEO وCore Web Vitals في الأخضر."
     - icon: i-lucide-lightbulb
-      title: "Conseil technique"
-      description: "Audit, architecture et choix technologiques adaptés à votre budget."
+      title: "الاستشارة التقنية"
+      description: "تدقيق، معمارية واختيارات تقنية متكيفة مع ميزانيتك."
     - icon: i-lucide-wrench
-      title: "Maintenance"
-      description: "Mises à jour, corrections et évolutions après la mise en ligne."
+      title: "الصيانة"
+      description: "تحديثات، تصحيحات وتطورات بعد الإطلاق."
     - icon: i-lucide-rocket
-      title: "Livraison rapide"
-      description: "Des itérations courtes et un seul interlocuteur, du début à la fin."
+      title: "التسليم السريع"
+      description: "تكرارات قصيرة وشخص واحد للتواصل، من البداية إلى النهاية."
 
-# The "Metrics" grid (four numbers by default, but any amount works).
 metrics:
-  headline: "En chiffres"
-  title: "Notre approche"
-  description: "Quelques repères concrets sur notre façon de travailler."
+  headline: "بالأرقام"
+  title: "نهجنا"
+  description: "بعض المعالم الملموسة حول طريقة عملنا."
   items:
     - value: "3 ans"
-      label: "d'expérience"
+      label: "خبرة"
       class: "text-success"
     - value: "20+"
-      label: "projets livrés"
+      label: "مشروع تم تسليمه"
       class: "text-primary"
     - value: "48 h"
-      label: "pour vous répondre"
+      label: "للرد عليك"
       class: "text-info"
     - value: "100%"
-      label: "clients satisfaits"
+      label: "عملاء راضون"
       class: "text-warning"
 
-# Final call-to-action block at the bottom of the page.
 cta:
-  title: "On travaille\nensemble ?"
-  description: "Décrivez-nous votre projet en quelques lignes. nous allons vous réponds sous 48 heures avec un premier estimatif."
+  title: "نعمل\nمعا؟"
+  description: "صف لنا مشروعك في بضعة أسطر. سنرد عليك خلال 48 ساعة بتقدير أولي."
   command: "pixel.4tlas@gmail.com"
   links:
-    - label: "Écrivez-moi"
+    - label: "راسلني"
       color: primary
       to: "mailto:pixel.4tlas@gmail.com"
