@@ -25,10 +25,7 @@ const { language } = useLanguage()
 // Pick the document whose `locale` field matches the active language.
 // Because this is computed(), it re-runs automatically the moment you click FR/EN,
 // and every {{ ... }} in the template below updates without a page reload.
-const page = computed(() => pages.value?.find(p => p.locale === language.value))
-if (!page.value) {
-  throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
-}
+const page = computed(() => pages.value?.find(p => p.locale === language.value) || pages.value?.find(p => p.locale === 'fr'))
 
 // `||` means "use the seo value if it exists, otherwise fall back to the normal value".
 // These are computed too, so the browser tab title changes with the language.

@@ -176,7 +176,7 @@ const tagline = computed(() => t(`Boutique moderne à ${selected.value.city}`, `
             <UButton
               class="mt-4"
               color="primary"
-              @click="add(quick); quick=null"
+              @click="add(quick); quick=null; showQuick=false"
             >
               {{ t('Ajouter au panier', 'Add to cart', 'إضافة للسلة') }}
             </UButton>
