@@ -26,7 +26,13 @@ const items = computed(() => menu[activeCat.value] || [])
 const guests = ref(2)
 const date = ref('')
 const time = ref('20:00')
-const canReserve = computed(() => !!date.value && guests.value >= 1 && guests.value <= 20)
+const canReserve = computed(() => {
+  if (!date.value || !time.value) return false
+  const guestsOk = Number.isInteger(guests.value) && guests.value >= 1 && guests.value <= 20
+  if (!guestsOk) return false
+  const dt = new Date(`${date.value}T${time.value}:00+01:00`)
+  return !Number.isNaN(dt.getTime()) && dt.getTime() > Date.now()
+})
 const waMsg = computed(() => t(`Réservation pour ${selected.value.name} à ${selected.value.city}. Date: ${date.value} ${time.value}, ${guests.value} pers.`, `Reservation at ${selected.value.name} in ${selected.value.city}. Date: ${date.value} ${time.value}, ${guests.value} guests.`, `حجز في ${selected.value.name} بـ ${selected.value.city}. تاريخ: ${date.value} ${time.value}، ${guests.value} أشخاص.`))
 const mapsSrc = computed(() => mapsEmbedUrl(selected.value.mapsUrl))
 const tagline = computed(() => t(`Cuisine marocaine raffinée à ${selected.value.city}`, `Refined Moroccan cuisine in ${selected.value.city}`, `مطبخ مغربي راقٍ في ${selected.value.city}`))
