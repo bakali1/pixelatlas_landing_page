@@ -67,3 +67,5 @@
   --ui-text: #d9e3ea;
   --ui-text-highlighted: #efe8d6;
 }
+
+html, body { overflow-x: hidden; }

@@ -43,12 +43,12 @@ function onFile(e: Event) {
       v-model="search"
       :placeholder="t('Rechercher nom/ville/catégorie...', 'Search name/city/category...', 'بحث...')"
       icon="i-lucide-search"
-      class="w-56"
+      class="w-full sm:w-56"
     />
     <USelect
       :model-value="selected.id"
       :items="filtered.map(l => ({ label: `${l.name} — ${l.city} (${l.category})`, value: l.id }))"
-      class="min-w-[260px]"
+      class="w-full sm:min-w-[260px] sm:w-auto"
       @update:model-value="select($event as string)"
     />
     <UButton
