@@ -26,6 +26,7 @@ const items = computed(() => menu[activeCat.value] || [])
 const guests = ref(2)
 const date = ref('')
 const time = ref('20:00')
+const canReserve = computed(() => !!date.value && guests.value >= 1 && guests.value <= 20)
 const waMsg = computed(() => t(`Réservation pour ${selected.value.name} à ${selected.value.city}. Date: ${date.value} ${time.value}, ${guests.value} pers.`, `Reservation at ${selected.value.name} in ${selected.value.city}. Date: ${date.value} ${time.value}, ${guests.value} guests.`, `حجز في ${selected.value.name} بـ ${selected.value.city}. تاريخ: ${date.value} ${time.value}، ${guests.value} أشخاص.`))
 const mapsSrc = computed(() => mapsEmbedUrl(selected.value.mapsUrl))
 const tagline = computed(() => t(`Cuisine marocaine raffinée à ${selected.value.city}`, `Refined Moroccan cuisine in ${selected.value.city}`, `مطبخ مغربي راقٍ في ${selected.value.city}`))
@@ -116,7 +117,14 @@ const tagline = computed(() => t(`Cuisine marocaine raffinée à ${selected.valu
               max="20"
               :placeholder="t('Nombre de personnes', 'Guests', 'عدد الأشخاص')"
             />
+            <p
+              v-if="!canReserve"
+              class="text-sm text-error"
+            >
+              {{ t('Date/heure et 1-20 invités requis', 'Valid date/time and 1-20 guests required', 'تاريخ/وقت و1-20 ضيوف مطلوب') }}
+            </p>
             <SafeWhatsAppButton
+              v-if="canReserve"
               :phone="selected.phone"
               :message="waMsg"
               :demo="isDemo"

@@ -29,6 +29,7 @@ const filtered = computed(() => services.filter(s => s.cat === active.value))
 const drawerOpen = ref(false)
 const chosen = ref('')
 const when = ref('')
+const canBook = computed(() => !!chosen.value && !!when.value)
 const waMsg = computed(() => t(`RDV ${chosen.value} chez ${selected.value.name} le ${when.value}`, `Appointment ${chosen.value} at ${selected.value.name} on ${when.value}`, `موعد ${chosen.value} في ${selected.value.name} يوم ${when.value}`))
 const mapsSrc = computed(() => mapsEmbedUrl(selected.value.mapsUrl))
 const tagline = computed(() => t(`Beauté & grooming de luxe à ${selected.value.city}`, `Luxury beauty & grooming in ${selected.value.city}`, `جمال وعناية فاخرة في ${selected.value.city}`))
@@ -134,7 +135,14 @@ function book(s: string) {
               v-model="when"
               type="datetime-local"
             />
+            <p
+              v-if="!canBook"
+              class="text-sm text-error"
+            >
+              {{ t('Créneau futur requis', 'Future slot required', 'يلزم موعد مستقبلي') }}
+            </p>
             <SafeWhatsAppButton
+              v-if="canBook"
               :phone="selected.phone"
               :message="waMsg"
               :demo="isDemo"

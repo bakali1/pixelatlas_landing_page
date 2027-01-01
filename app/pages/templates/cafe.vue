@@ -24,6 +24,7 @@ const active = ref('all')
 const filteredMenu = computed(() => active.value === 'all' ? menu : menu.filter(m => m.cat === active.value))
 
 const order = ref('')
+const canOrder = computed(() => order.value.trim().length > 0)
 const waMsg = computed(() => t(`Commande café pour ${selected.value.name}: ${order.value}`, `Coffee order for ${selected.value.name}: ${order.value}`, `طلب قهوة لـ ${selected.value.name}: ${order.value}`))
 const mapsSrc = computed(() => mapsEmbedUrl(selected.value.mapsUrl))
 const tagline = computed(() => t(`Café de spécialité & terrasse à ${selected.value.city}`, `Specialty coffee & terrace in ${selected.value.city}`, `قهوة مختصة وتراس في ${selected.value.city}`))
@@ -114,7 +115,14 @@ const tagline = computed(() => t(`Café de spécialité & terrasse à ${selected
             :placeholder="t('Votre commande...', 'Your order...', 'طلبك...')"
             class="mb-3"
           />
+          <p
+            v-if="!canOrder"
+            class="text-sm text-muted"
+          >
+            {{ t('Saisissez votre commande', 'Enter your order', 'أدخل طلبك') }}
+          </p>
           <SafeWhatsAppButton
+            v-if="canOrder"
             :phone="selected.phone"
             :message="waMsg"
             :demo="isDemo"

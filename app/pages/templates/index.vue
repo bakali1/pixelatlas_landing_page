@@ -33,6 +33,11 @@ const filtered = computed(() => {
     return true
   })
 })
+function resetFilters() {
+  industry.value = 'all'
+  city.value = 'all'
+  search.value = ''
+}
 
 const templates = [
   { slug: 'auto-repair', title: { fr: 'Garage Auto', en: 'Auto Repair', ar: 'إصلاح السيارات' }, desc: { fr: 'Précision industrielle', en: 'Industrial precision', ar: 'دقة صناعية' }, color: 'amber' },
@@ -86,6 +91,14 @@ const cityLabel = (c: string) => c === 'all' ? t('Toutes villes', 'All cities', 
           icon="i-lucide-search"
           class="flex-1 min-w-[200px]"
         />
+        <UButton
+          size="sm"
+          variant="ghost"
+          @click="resetFilters()"
+        >
+          {{ t('Réinitialiser', 'Reset', 'إعادة تعيين') }}
+        </UButton>
+        <span class="text-sm text-muted">{{ filtered.length }} {{ t('résultats', 'results', 'نتائج') }}</span>
       </div>
     </section>
 
@@ -150,7 +163,10 @@ const cityLabel = (c: string) => c === 'all' ? t('Toutes villes', 'All cities', 
       </div>
     </section>
 
-    <section class="py-8 px-4 border-t border-default bg-primary/5">
+    <section
+      id="contact"
+      class="py-8 px-4 border-t border-default bg-primary/5"
+    >
       <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4">
         <p class="font-medium">
           {{ t('Intéressé par un site comme celui-ci ?', 'Interested in a site like this?', 'مهتم بموقع مثل هذا؟') }}

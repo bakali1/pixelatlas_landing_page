@@ -31,7 +31,8 @@ const estimate = computed(() => {
   base += Math.floor(mileage.value / 10000) * 50
   return base
 })
-const waMsg = computed(() => t(`Bonjour, je souhaite un devis pour ${selected.value.name}. Services: ${checked.value.join(', ')}. Kilométrage: ${mileage.value}.`, `Hello, I'd like a quote for ${selected.value.name}. Services: ${checked.value.join(', ')}. Mileage: ${mileage.value}.`, `مرحبا، أريد عرض سعر لـ ${selected.value.name}. الخدمات: ${checked.value.join(', ')}. المسافة: ${mileage.value}.`))
+const waMsg = computed(() => t(`Bonjour, je souhaite un devis pour ${selected.value.name}. Services: ${checked.value.join(', ')}. Kilométrage: ${mileage.value}. Estimation: ${estimate.value} MAD.`, `Hello, I'd like a quote for ${selected.value.name}. Services: ${checked.value.join(', ')}. Mileage: ${mileage.value}. Estimate: ${estimate.value} MAD.`, `مرحبا، أريد عرض سعر لـ ${selected.value.name}. الخدمات: ${checked.value.join(', ')}. المسافة: ${mileage.value}. تقدير: ${estimate.value} MAD.`))
+const emergencyMsg = computed(() => t(`Urgence panne pour ${selected.value.name} à ${selected.value.city}.`, `Emergency breakdown for ${selected.value.name} in ${selected.value.city}.`, `طوارئ عطب لـ ${selected.value.name} في ${selected.value.city}.`))
 const mapsSrc = computed(() => mapsEmbedUrl(selected.value.mapsUrl))
 const tagline = computed(() => t(`Garage de confiance à ${selected.value.city}`, `Trusted garage in ${selected.value.city}`, `مرآب موثوق في ${selected.value.city}`))
 </script>
@@ -62,7 +63,7 @@ const tagline = computed(() => t(`Garage de confiance à ${selected.value.city}`
         </div>
         <SafeWhatsAppButton
           :phone="selected.phone"
-          :message="waMsg"
+          :message="emergencyMsg"
           :demo="isDemo"
           :label="t('Urgence panne', 'Emergency breakdown', 'طوارئ عطب')"
         />
