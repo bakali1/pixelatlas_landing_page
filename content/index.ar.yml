@@ -1,0 +1,102 @@
+locale: ar
+
+seo:
+  title: "Pixel Atlas"
+  description: "نصمم ونطور مواقع ويب وتطبيقات جوال سريعة وحديثة للشركات والمستقلين."
+
+title: "مشروعك على الويب،\nفي أيدٍ أمينة."
+description: "مطورون مستقلون (Frontend وBackend Spring) مقيمون في المغرب. نرافق الشركات الناشئة والشركات الصغيرة من الفكرة إلى الإطلاق، برمز نظيف ومواعيد محترمة."
+
+hero:
+  headline: "متاحون لمهام جديدة"
+  links:
+    - label: "لنتحدث عن مشروعك"
+      color: primary
+      size: xl
+      to: "mailto:pixel.4tlas@gmail.com"
+    - label: "عرض أعمالنا"
+      size: xl
+      color: neutral
+      variant: soft
+      to: "#features"
+
+terminal:
+  lines:
+    - segments:
+        - text: "$ "
+          style: prompt
+        - text: "git commit -m "
+          style: cmd
+        - text: "\"التسليم النهائي\""
+          style: flag
+    - segments:
+        - text: "→ اكتمل البناء في "
+          style: dim
+        - text: "340ms"
+          style: success
+    - segments:
+        - text: "✓ الموقع مفعل: "
+          style: success
+        - text: "https://pixelatlas.online"
+          style: url
+
+logos:
+  title: "أدواتنا المفضلة"
+  items:
+    - i-simple-icons-vuedotjs
+    - i-simple-icons-tailwindcss
+    - i-simple-icons-nuxt
+    - i-simple-icons-flutter
+    - i-simple-icons-springboot
+    - i-simple-icons-postgresql
+
+features:
+  headline: "ما نقوم به"
+  title: "مرافقة من الألف إلى الياء"
+  description: "من أول تبادل إلى الإطلاق، نهتم بكل شيء — وتبقى أنت مسيطرا."
+  items:
+    - icon: i-lucide-code
+      title: "تطوير الويب"
+      description: "مواقع تعريفية، متاجر إلكترونية وتطبيقات مخصصة بـ Nuxt وVue."
+    - icon: i-lucide-palette
+      title: "التصميم والواجهة"
+      description: "صفحات واضحة، متجاوبة ومتاحة، وفية لهويتك."
+    - icon: i-lucide-gauge
+      title: "الأداء"
+      description: "تحميل سريع، أفضل ممارسات SEO وCore Web Vitals في الأخضر."
+    - icon: i-lucide-lightbulb
+      title: "الاستشارة التقنية"
+      description: "تدقيق، معمارية واختيارات تقنية متكيفة مع ميزانيتك."
+    - icon: i-lucide-wrench
+      title: "الصيانة"
+      description: "تحديثات، تصحيحات وتطورات بعد الإطلاق."
+    - icon: i-lucide-rocket
+      title: "التسليم السريع"
+      description: "تكرارات قصيرة وشخص واحد للتواصل، من البداية إلى النهاية."
+
+metrics:
+  headline: "بالأرقام"
+  title: "نهجنا"
+  description: "بعض المعالم الملموسة حول طريقة عملنا."
+  items:
+    - value: "3 سنوات"
+      label: "خبرة"
+      class: "text-success"
+    - value: "20+"
+      label: "مشروع تم تسليمه"
+      class: "text-primary"
+    - value: "48 ساعة"
+      label: "للرد عليك"
+      class: "text-info"
+    - value: "100%"
+      label: "عملاء راضون"
+      class: "text-warning"
+
+cta:
+  title: "نعمل\nمعا؟"
+  description: "صف لنا مشروعك في بضعة أسطر. سنرد عليك خلال 48 ساعة بتقدير أولي."
+  command: "pixel.4tlas@gmail.com"
+  links:
+    - label: "راسلنا"
+      color: primary
+      to: "mailto:pixel.4tlas@gmail.com"

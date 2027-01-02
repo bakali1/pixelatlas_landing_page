@@ -23,7 +23,7 @@ export const collections = {
     schema: z.object({
       // Extra field we added to tell the two files apart.
       // app/pages/index.vue uses it to pick the text for the active language.
-      locale: createEnum(['fr', 'en']).default('fr'),
+      locale: createEnum(['fr', 'en', 'ar']).default('fr'),
       hero: z.object({
         headline: z.string().optional(),
         links: z.array(createLinkSchema())

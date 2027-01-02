@@ -1,6 +1,24 @@
 name: ci
 
-on: push
+on:
+  push:
+  pull_request:
+    branches: [experiments]
+
+permissions:
+  contents: read
+
+# Collapse the duplicate `push` + `pull_request` runs for the same head branch
+# into one concurrency group so they cannot race each other.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+env:
+  # Node 24 enables Happy Eyeballs (autoSelectFamily) by default. On GitHub's
+  # Ubuntu runners a broken IPv6 path makes the `@nuxt/fonts` build-time font
+  # download fail with `Timeout.internalConnectMultipleTimeout`. Prefer IPv4.
+  NODE_OPTIONS: "--dns-result-order=ipv4first"
 
 jobs:
   ci:
@@ -25,10 +43,22 @@ jobs:
           cache: pnpm
 
       - name: Install dependencies
-        run: pnpm install
+        run: pnpm install --frozen-lockfile
 
       - name: Lint
         run: pnpm run lint
 
       - name: Typecheck
         run: pnpm run typecheck
+
+      - name: Unit tests
+        run: pnpm run test:unit
+
+      - name: Build static site
+        run: pnpm run build
+
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Browser tests
+        run: pnpm run test:e2e

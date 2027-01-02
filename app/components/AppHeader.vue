@@ -4,35 +4,10 @@
 import { Motion } from 'motion-v'
 import type { VariantType } from 'motion-v'
 
-// useNuxtApp() gives access to Nuxt itself, including its lifecycle "hooks".
-const nuxtApp = useNuxtApp()
-
-// ref() makes a single value reactive: change .value and the template updates.
-const activeSection = ref<string>()
-
-// computed() builds a value from other reactive values. Here the navigation items
-// are recalculated whenever activeSection changes, so the current link is highlighted.
-// "to: '#features'" jumps to the element with id="features" in app/pages/index.vue.
+const { t } = useLanguage()
 const items = computed(() => [
-
+  { label: t('Modèles', 'Templates', 'القوالب'), to: '/templates' }
 ])
-
-// hookOnce = run this only the first time a page finishes loading.
-// An IntersectionObserver watches the two sections and reports when they cross the
-// middle of the screen (rootMargin '-50% 0px -50% 0px' shrinks the viewport to its centre line).
-// That tells us which nav item should look active while you scroll.
-nuxtApp.hooks.hookOnce('page:loading:end', () => {
-  const observer = new IntersectionObserver((entries) => {
-    const visible = entries.find(e => e.isIntersecting)
-    if (visible) {
-      activeSection.value = visible.target.id
-    } else if (entries.every(e => !e.isIntersecting)) {
-      activeSection.value = undefined
-    }
-  }, { rootMargin: '-50% 0px -50% 0px' })
-
-  document.querySelectorAll('#features, #metrics').forEach(el => observer.observe(el))
-})
 
 // Animation "variants" for the mobile hamburger button.
 // The three lines morph into an X: line 1 rotates +45deg, line 3 rotates -45deg,
@@ -97,7 +72,7 @@ const variants: Record<string, VariantType | ((custom: unknown) => VariantType)>
         variant="ghost"
         color="neutral"
         square
-        :aria-label="open ? 'Close navigation' : 'Open navigation'"
+        :aria-label="open ? t('Fermer le menu', 'Close navigation', 'إغلاق القائمة') : t('Ouvrir le menu', 'Open navigation', 'فتح القائمة')"
         :aria-expanded="open"
         :class="ui.toggle({ toggleSide: 'right' })"
         @click="toggle"

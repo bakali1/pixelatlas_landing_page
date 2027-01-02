@@ -1,0 +1,7 @@
+[
+  {"id":"demo-001","name":"Restaurant Atlas Demo","category":"Restaurant","city":"Casablanca","location":"123 Demo Street, Casablanca","phone":"+212 6 00 00 00 01","mapsUrl":"https://maps.google.com/?q=Casablanca"},
+  {"id":"demo-002","name":"Cafe Demo Rabat","category":"Cafe","city":"Rabat","location":"45 Demo Avenue, Rabat","phone":"+212 6 00 00 00 02","mapsUrl":"https://maps.google.com/?q=Rabat"},
+  {"id":"demo-003","name":"Salon Demo Marrakech","category":"Salon","city":"Marrakech","location":"8 Demo Boulevard, Marrakech","phone":"+212 6 00 00 00 03","mapsUrl":"https://maps.google.com/?q=Marrakech"},
+  {"id":"demo-004","name":"Garage Demo Fes","category":"Auto Repair","city":"Fes","location":"9 Demo Road, Fes","phone":"+212 6 00 00 00 04","mapsUrl":"https://maps.google.com/?q=Fes"},
+  {"id":"demo-005","name":"Boutique Demo Tangier","category":"Retail Shop","city":"Tangier","location":"7 Demo Lane, Tangier","phone":"+212 6 00 00 00 05","mapsUrl":"https://maps.google.com/?q=Tangier"}
+]

@@ -13,6 +13,8 @@ onMounted(restoreLanguage)
 
 // useColorMode() comes from Nuxt UI. It tells us whether dark or light mode is active.
 const colorMode = useColorMode()
+const route = useRoute()
+const canonicalUrl = computed(() => `https://pixelatlas.online${route.path === '/' ? '/' : route.path.replace(/\/+$/, '')}`)
 
 // computed() recomputes when the mode changes. This value colours the mobile
 // browser's address bar via the theme-color meta tag below.
@@ -20,24 +22,33 @@ const color = computed(() => colorMode.value === 'dark' ? '#0e1826' : 'white')
 
 // useHead() manages things in the <head> of the HTML document.
 // meta = description/theme tags, link = favicon, htmlAttrs = attributes on <html>.
-// htmlAttrs.lang uses the active language ("fr" or "en"), which helps screen
+// htmlAttrs.lang uses the active language ("fr", "en" or "ar"), which helps screen
 // readers and search engines. It updates automatically when you switch.
 useHead({
   meta: [
     { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-    { key: 'theme-color', name: 'theme-color', content: color }
+    { key: 'theme-color', name: 'theme-color', content: color },
+    { name: 'robots', content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' }
   ],
   link: [
-    { rel: 'icon', href: '/favicon.ico' }
+    { key: 'canonical', rel: 'canonical', href: canonicalUrl },
+    { rel: 'icon', href: '/favicon.ico', sizes: 'any' },
+    { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }
   ],
   htmlAttrs: {
-    lang: computed(() => language.value)
+    lang: language,
+    dir: computed(() => language.value === 'ar' ? 'rtl' : 'ltr')
   }
 })
 
 // useSeoMeta() is the friendlier Nuxt way to set SEO/social tags.
-// The page-specific title/description are set in app/pages/index.vue.
+// The page-specific title/description are set by each route.
 useSeoMeta({
+  ogUrl: canonicalUrl,
+  ogImage: 'https://pixelatlas.online/og-image.png',
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
+  twitterImage: 'https://pixelatlas.online/og-image.png',
   twitterCard: 'summary_large_image'
 })
 </script>

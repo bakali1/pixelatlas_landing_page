@@ -25,10 +25,7 @@ const { language } = useLanguage()
 // Pick the document whose `locale` field matches the active language.
 // Because this is computed(), it re-runs automatically the moment you click FR/EN,
 // and every {{ ... }} in the template below updates without a page reload.
-const page = computed(() => pages.value?.find(p => p.locale === language.value))
-if (!page.value) {
-  throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
-}
+const page = computed(() => pages.value?.find(p => p.locale === language.value) || pages.value?.find(p => p.locale === 'fr'))
 
 // `||` means "use the seo value if it exists, otherwise fall back to the normal value".
 // These are computed too, so the browser tab title changes with the language.
@@ -41,8 +38,32 @@ useSeoMeta({
   title,
   ogTitle: title,
   description,
-  ogDescription: description
+  ogDescription: description,
+  ogType: 'website',
+  ogUrl: 'https://pixelatlas.online/',
+  ogSiteName: 'Pixel Atlas',
+  ogImage: 'https://pixelatlas.online/og-image.png',
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
+  ogImageAlt: title,
+  twitterImage: 'https://pixelatlas.online/og-image.png'
 })
+
+useHead(() => ({
+  script: [{
+    type: 'application/ld+json',
+    innerHTML: JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'ProfessionalService',
+      'name': 'Pixel Atlas',
+      'url': 'https://pixelatlas.online/',
+      'logo': 'https://pixelatlas.online/favicon.svg',
+      'image': 'https://pixelatlas.online/og-image.png',
+      'areaServed': 'Worldwide',
+      'description': description.value
+    })
+  }]
+}))
 
 // computed() = a value that recalculates automatically when its inputs change.
 // Here we split the title on the "\n" from the YAML file into two lines,
@@ -137,7 +158,7 @@ const { copy, copied } = useClipboard()
             color="neutral"
             variant="soft"
             :label="page.hero.headline"
-            class="rounded-full px-3 py-1.5 gap-1.5 bg-white/5 backdrop-blur-sm"
+            class="rounded-full px-3 py-1.5 gap-1.5 bg-inverted/5 backdrop-blur-sm"
           >
             <template #leading>
               <UChip
@@ -370,6 +391,7 @@ const { copy, copied } = useClipboard()
          CTA — the final "call to action" block.
          ============================================================ -->
     <UPageCTA
+      id="contact"
       variant="naked"
       :ui="{
         root: 'py-24 sm:py-32',

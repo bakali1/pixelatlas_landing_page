@@ -2,13 +2,12 @@
 // Files in app/composables/ are auto-imported everywhere in a Nuxt app,
 // but you can also import them explicitly (we do that in LanguageSelector.vue).
 
-export type Language = 'fr' | 'en'
+export type Language = 'fr' | 'en' | 'ar'
 
-// The two choices shown in the header. 'code' matches the `locale` field
-// in content/index.yml and content/index.en.yml.
 export const languages = [
   { code: 'fr', label: 'FR', name: 'Français' },
-  { code: 'en', label: 'EN', name: 'English' }
+  { code: 'en', label: 'EN', name: 'English' },
+  { code: 'ar', label: 'AR', name: 'العربية' }
 ] as const
 
 export function useLanguage() {
@@ -34,10 +33,14 @@ export function useLanguage() {
     if (!import.meta.client) return
 
     const saved = localStorage.getItem('site-language')
-    if (saved === 'fr' || saved === 'en') {
+    if (saved === 'fr' || saved === 'en' || saved === 'ar') {
       language.value = saved
     }
   }
 
-  return { language, setLanguage, restoreLanguage }
+  function t(fr: string, en: string, ar: string) {
+    return language.value === 'en' ? en : language.value === 'ar' ? ar : fr
+  }
+
+  return { language, setLanguage, restoreLanguage, t }
 }
