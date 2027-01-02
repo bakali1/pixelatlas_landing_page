@@ -8,9 +8,17 @@ on:
 permissions:
   contents: read
 
+# Collapse the duplicate `push` + `pull_request` runs for the same head branch
+# into one concurrency group so they cannot race each other.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
   cancel-in-progress: true
+
+env:
+  # Node 24 enables Happy Eyeballs (autoSelectFamily) by default. On GitHub's
+  # Ubuntu runners a broken IPv6 path makes the `@nuxt/fonts` build-time font
+  # download fail with `Timeout.internalConnectMultipleTimeout`. Prefer IPv4.
+  NODE_OPTIONS: "--dns-result-order=ipv4first"
 
 jobs:
   ci:
