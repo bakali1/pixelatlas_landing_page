@@ -54,7 +54,20 @@ export default defineNuxtConfig({
   compatibilityDate: '2026-06-30',
 
   nitro: {
-    preset: 'static'
+    preset: 'static',
+    prerender: {
+      crawlLinks: true,
+      routes: [
+        '/',
+        '/robots.txt',
+        '/templates',
+        '/templates/auto-repair',
+        '/templates/cafe',
+        '/templates/restaurant',
+        '/templates/retail',
+        '/templates/salon'
+      ]
+    }
   },
 
   eslint: {
@@ -64,16 +77,6 @@ export default defineNuxtConfig({
         braceStyle: '1tbs' // opening brace on the same line
       }
     }
-  },
-
-  // Pre-render '/' at build time: the homepage is generated as static HTML,
-  // which is faster to load and better for search engines. '/robots.txt' is
-  // pre-rendered for the same reason as the sitemap above: static hosting.
-  prerender: {
-    routes: [
-      '/',
-      '/robots.txt'
-    ]
   },
 
   sitemap: {

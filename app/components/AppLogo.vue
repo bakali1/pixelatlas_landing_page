@@ -45,7 +45,7 @@
         fill="#f1e8d0"
       />
     </svg>
-    <span class="font-mono text-sm font-semibold uppercase tracking-[0.08em] text-highlighted">
+    <span class="sr-only min-[420px]:not-sr-only font-mono text-sm font-semibold uppercase tracking-[0.08em] text-highlighted">
       Pixel <span class="text-primary">Atlas</span>
     </span>
   </span>

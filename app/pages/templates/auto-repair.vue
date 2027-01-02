@@ -1,17 +1,18 @@
 <script setup lang="ts">
-import { useBusinessSwitcher, mapsEmbedUrl } from '~/composables/useLeads'
+const { t } = useLanguage()
+const { selected, isDemo } = useBusinessSwitcher('demo-004')
 
-const { language } = useLanguage()
-const { selected, isDemo, select } = useBusinessSwitcher()
-const showMap = ref(false)
-onMounted(() => {
-  select('demo-004')
-})
-watch(() => selected.value.id, () => {
-  showMap.value = false
-})
-const t = (fr: string, en: string, ar: string) => language.value === 'en' ? en : language.value === 'ar' ? ar : fr
+useTemplateSeo(
+  () => t('Garage automobile', 'Auto repair', 'إصلاح السيارات'),
+  () => t('Estimez le coût de vos réparations selon les services et le kilométrage.', 'Estimate repairs by service and mileage.', 'قدّر تكلفة الإصلاح حسب الخدمات والمسافة.')
+)
 
+const labels = computed<Record<string, string>>(() => ({
+  'mécanique': t('mécanique', 'Mechanical repairs', 'الميكانيكا'),
+  'tôlerie': t('tôlerie', 'Bodywork', 'إصلاح الهيكل'),
+  'diagnostic OBD': t('diagnostic OBD', 'OBD diagnostics', 'تشخيص OBD'),
+  'pneumatique': t('pneumatique', 'Tires', 'الإطارات')
+}))
 const services = ['mécanique', 'tôlerie', 'diagnostic OBD', 'pneumatique']
 const checked = ref<string[]>(['mécanique'])
 function toggleService(s: string, v: boolean | 'indeterminate') {
@@ -21,6 +22,8 @@ function toggleService(s: string, v: boolean | 'indeterminate') {
     checked.value = checked.value.filter((x: string) => x !== s)
   }
 }
+const canQuote = computed(() => checked.value.length > 0)
+const serviceNames = computed(() => checked.value.map(id => labels.value[id]).join(', '))
 const mileage = ref(50000)
 const estimate = computed(() => {
   let base = 300
@@ -31,25 +34,19 @@ const estimate = computed(() => {
   base += Math.floor(mileage.value / 10000) * 50
   return base
 })
-const waMsg = computed(() => t(`Bonjour, je souhaite un devis pour ${selected.value.name}. Services: ${checked.value.join(', ')}. Kilométrage: ${mileage.value}. Estimation: ${estimate.value} MAD.`, `Hello, I'd like a quote for ${selected.value.name}. Services: ${checked.value.join(', ')}. Mileage: ${mileage.value}. Estimate: ${estimate.value} MAD.`, `مرحبا، أريد عرض سعر لـ ${selected.value.name}. الخدمات: ${checked.value.join(', ')}. المسافة: ${mileage.value}. تقدير: ${estimate.value} MAD.`))
+const waMsg = computed(() => t(`Bonjour, je souhaite un devis pour ${selected.value.name}. Services: ${serviceNames.value}. Kilométrage: ${mileage.value}. Estimation: ${estimate.value} MAD.`, `Hello, I'd like a quote for ${selected.value.name}. Services: ${serviceNames.value}. Mileage: ${mileage.value}. Estimate: ${estimate.value} MAD.`, `مرحبا، أريد عرض سعر لـ ${selected.value.name}. الخدمات: ${serviceNames.value}. المسافة: ${mileage.value}. تقدير: ${estimate.value} MAD.`))
 const emergencyMsg = computed(() => t(`Urgence panne pour ${selected.value.name} à ${selected.value.city}.`, `Emergency breakdown for ${selected.value.name} in ${selected.value.city}.`, `طوارئ عطب لـ ${selected.value.name} في ${selected.value.city}.`))
-const mapsSrc = computed(() => mapsEmbedUrl(selected.value.mapsUrl))
 const tagline = computed(() => t(`Garage de confiance à ${selected.value.city}`, `Trusted garage in ${selected.value.city}`, `مرآب موثوق في ${selected.value.city}`))
 </script>
 
 <template>
-  <div class="min-h-screen bg-inverted text-inverted">
-    <BusinessSwitcher class="m-4" />
+  <div class="min-h-screen wrap-anywhere bg-default text-default">
+    <BusinessSwitcher
+      default-lead-id="demo-004"
+      class="m-4"
+    />
     <div class="max-w-6xl mx-auto px-4 py-6">
-      <UBadge
-        color="warning"
-        variant="subtle"
-        size="xs"
-        class="mb-4"
-      >
-        Démo interactive PixelAtlas — Aperçu personnalisé
-      </UBadge>
-      <header class="flex items-center justify-between mb-8">
+      <header class="flex flex-wrap items-center justify-between gap-4 mb-8">
         <div>
           <h1 class="text-3xl font-black tracking-tight text-warning">
             {{ selected.name }}
@@ -70,7 +67,7 @@ const tagline = computed(() => t(`Garage de confiance à ${selected.value.city}`
       </header>
 
       <div class="grid lg:grid-cols-2 gap-6">
-        <UCard class="bg-elevated border-default">
+        <UCard class="bg-elevated text-default border-default">
           <h2 class="text-xl font-bold text-warning mb-4">
             {{ t('Estimateur de devis instantané', 'Instant quote estimator', 'تقدير فوري') }}
           </h2>
@@ -81,14 +78,18 @@ const tagline = computed(() => t(`Garage de confiance à ${selected.value.city}`
               class="flex items-center gap-2"
             >
               <UCheckbox
+                :label="labels[s]"
                 :model-value="checked.includes(s)"
                 @update:model-value="(v: boolean | 'indeterminate') => toggleService(s, v)"
               />
-              <span class="capitalize">{{ s }}</span>
             </div>
             <div>
-              <label class="text-sm text-toned">{{ t('Kilométrage', 'Mileage', 'المسافة') }}: {{ mileage }}</label>
+              <label
+                for="mileage"
+                class="text-sm text-toned"
+              >{{ t('Kilométrage', 'Mileage', 'المسافة') }}: {{ mileage }}</label>
               <input
+                id="mileage"
                 v-model.number="mileage"
                 type="range"
                 min="0"
@@ -100,7 +101,12 @@ const tagline = computed(() => t(`Garage de confiance à ${selected.value.city}`
             <div class="text-2xl font-black text-warning">
               {{ estimate }} MAD
             </div>
+            <p v-if="!canQuote">
+              {{ t('Sélectionnez au moins un service', 'Select at least one service', 'اختر خدمة واحدة على الأقل') }}
+            </p>
             <SafeWhatsAppButton
+              v-if="canQuote"
+              :validate="() => checked.length > 0"
               :phone="selected.phone"
               :message="waMsg"
               :demo="isDemo"
@@ -109,7 +115,7 @@ const tagline = computed(() => t(`Garage de confiance à ${selected.value.city}`
           </div>
         </UCard>
 
-        <UCard class="bg-elevated border-default">
+        <UCard class="bg-elevated text-default border-default">
           <h2 class="text-xl font-bold text-warning mb-4">
             {{ t('Checklist baie de service', 'Service bay checklist', 'قائمة فحص') }}
           </h2>
@@ -123,7 +129,7 @@ const tagline = computed(() => t(`Garage de confiance à ${selected.value.city}`
                 name="i-lucide-check-circle"
                 class="text-warning"
               />
-              <span class="capitalize">{{ s }}</span>
+              <span class="capitalize">{{ labels[s] }}</span>
             </li>
           </ul>
           <div class="mt-4 flex flex-wrap gap-2">
@@ -137,32 +143,29 @@ const tagline = computed(() => t(`Garage de confiance à ${selected.value.city}`
               color="neutral"
               variant="outline"
             >
-              Garantie 6 mois
+              {{ t('Garantie 6 mois', '6-month warranty', 'ضمان 6 أشهر') }}
             </UBadge>
             <UBadge
               color="neutral"
               variant="outline"
             >
-              Pièces d'origine
+              {{ t("Pièces d'origine", 'Genuine parts', 'قطع غيار أصلية') }}
             </UBadge>
           </div>
           <p class="mt-4 text-sm text-toned">
-            {{ t('Horaires: Lun-Sam 08:00-19:00', 'Hours: Mon-Sat 08:00-19:00', 'الساعات: 08:00-19:00') }}
+            {{ t('Horaires: Lun-Sam 08:00-19:00', 'Hours: Mon-Sat 08:00-19:00', 'الساعات: الإثنين-السبت 08:00-19:00') }}
           </p>
         </UCard>
       </div>
 
-      <div class="mt-6 rounded-xl overflow-hidden border border-default">
-        <iframe
-          v-if="isDemo || showMap"
-          :src="mapsSrc"
-          width="100%"
-          height="320"
-          style="border:0"
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-        />
-      </div>
+      <SafeMapEmbed
+        :lead-id="selected.id"
+        :lead-name="selected.name"
+        :city="selected.city"
+        :location="selected.location"
+        :maps-url="selected.mapsUrl"
+        :height="320"
+      />
     </div>
   </div>
 </template>

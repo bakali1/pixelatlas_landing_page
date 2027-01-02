@@ -1,20 +1,28 @@
 <script setup lang="ts">
-import { useBusinessSwitcher, mapsEmbedUrl, isFutureInCasablanca } from '~/composables/useLeads'
+import { isFutureInCasablanca } from '~/utils/leads'
 
-const { language } = useLanguage()
-const { selected, isDemo, select } = useBusinessSwitcher()
-const showMap = ref(false)
-onMounted(() => {
-  select('demo-003')
-})
-watch(() => selected.value.id, () => {
-  showMap.value = false
-  drawerOpen.value = false
-  chosen.value = ''
-  when.value = ''
-})
-const t = (fr: string, en: string, ar: string) => language.value === 'en' ? en : language.value === 'ar' ? ar : fr
+const { t } = useLanguage()
+const { selected, isDemo } = useBusinessSwitcher('demo-003')
 
+useTemplateSeo(
+  () => t('Salon de beauté', 'Beauty salon', 'صالون تجميل'),
+  () => t('Choisissez un soin et simulez une prise de rendez-vous.', 'Choose a treatment and preview an appointment.', 'اختر خدمة وجرّب حجز موعد.')
+)
+
+const labels = computed<Record<string, string>>(() => ({
+  'Coiffure': t('Coiffure', 'Hair', 'تصفيف الشعر'),
+  'Soins': t('Soins', 'Treatments', 'العناية'),
+  'Barbe': t('Barbe', 'Beard', 'اللحية'),
+  'Packs': t('Packs', 'Packages', 'الباقات'),
+  'Coupe femme': t('Coupe femme', 'Women’s haircut', 'قص شعر نسائي'),
+  'Brushing': t('Brushing', 'Blow-dry', 'تجفيف الشعر'),
+  'Soin visage': t('Soin visage', 'Facial', 'عناية بالبشرة'),
+  'Manucure': t('Manucure', 'Manicure', 'عناية بالأظافر'),
+  'Taille barbe': t('Taille barbe', 'Beard trim', 'تهذيب اللحية'),
+  'Rasage traditionnel': t('Rasage traditionnel', 'Traditional shave', 'حلاقة تقليدية'),
+  'Pack Mariée': t('Pack Mariée', 'Bridal package', 'باقة العروس'),
+  'Pack VIP': t('Pack VIP', 'VIP package', 'باقة كبار الشخصيات')
+}))
 const categories = ['Coiffure', 'Soins', 'Barbe', 'Packs']
 const services = [
   { cat: 'Coiffure', name: 'Coupe femme', price: 150 },
@@ -32,34 +40,54 @@ const filtered = computed(() => services.filter(s => s.cat === active.value))
 const drawerOpen = ref(false)
 const chosen = ref('')
 const when = ref('')
-const canBook = computed(() => {
-  if (!chosen.value || !when.value) return false
-  const parts = when.value.split('T')
-  return isFutureInCasablanca(parts[0] || '', parts[1] || '')
+const nowTick = ref(Date.now())
+const staleSlotError = ref(false)
+
+watch([when, chosen], () => {
+  nowTick.value = Date.now()
+  staleSlotError.value = false
 })
-const waMsg = computed(() => t(`RDV ${chosen.value} chez ${selected.value.name} le ${when.value}`, `Appointment ${chosen.value} at ${selected.value.name} on ${when.value}`, `موعد ${chosen.value} في ${selected.value.name} يوم ${when.value}`))
-const mapsSrc = computed(() => mapsEmbedUrl(selected.value.mapsUrl))
+
+watch(selected, () => {
+  drawerOpen.value = false
+  chosen.value = ''
+  when.value = ''
+  staleSlotError.value = false
+})
+
+function futureSlot(now: number) {
+  const [date = '', time = ''] = when.value.split('T')
+  return isFutureInCasablanca(date, time, now)
+}
+const canBook = computed(() => Boolean(chosen.value) && futureSlot(nowTick.value))
+
+function validateBooking() {
+  if (!chosen.value) return false
+  const now = Date.now()
+  if (futureSlot(now)) return true
+  nowTick.value = now
+  staleSlotError.value = true
+  return false
+}
+
+const waMsg = computed(() => t(`RDV ${labels.value[chosen.value]} chez ${selected.value.name} le ${when.value}`, `Appointment ${labels.value[chosen.value]} at ${selected.value.name} on ${when.value}`, `موعد ${labels.value[chosen.value]} في ${selected.value.name} يوم ${when.value}`))
 const tagline = computed(() => t(`Beauté & grooming de luxe à ${selected.value.city}`, `Luxury beauty & grooming in ${selected.value.city}`, `جمال وعناية فاخرة في ${selected.value.city}`))
 
 function book(s: string) {
   chosen.value = s
   when.value = ''
+  staleSlotError.value = false
   drawerOpen.value = true
 }
 </script>
 
 <template>
-  <div class="min-h-screen bg-default text-highlighted">
-    <BusinessSwitcher class="m-4" />
+  <div class="min-h-screen wrap-anywhere bg-default text-highlighted">
+    <BusinessSwitcher
+      default-lead-id="demo-003"
+      class="m-4"
+    />
     <div class="max-w-6xl mx-auto px-4 py-6">
-      <UBadge
-        color="warning"
-        variant="subtle"
-        size="xs"
-        class="mb-4"
-      >
-        Démo interactive PixelAtlas — Aperçu personnalisé
-      </UBadge>
       <header class="mb-8">
         <h1 class="text-4xl font-serif font-bold text-error">
           {{ selected.name }}
@@ -81,7 +109,7 @@ function book(s: string) {
           color="error"
           @click="active=c"
         >
-          {{ c }}
+          {{ labels[c] }}
         </UButton>
       </div>
 
@@ -89,10 +117,10 @@ function book(s: string) {
         <UCard
           v-for="s in filtered"
           :key="s.name"
-          class="bg-white hover:shadow-lg transition"
+          class="bg-elevated text-default hover:shadow-lg transition"
         >
           <h3 class="font-semibold text-error">
-            {{ s.name }}
+            {{ labels[s.name] }}
           </h3>
           <p class="text-error font-bold mt-1">
             {{ s.price }} MAD
@@ -122,30 +150,36 @@ function book(s: string) {
         </div>
       </div>
 
-      <div class="mt-6 rounded-xl overflow-hidden border border-default">
-        <iframe
-          v-if="isDemo || showMap"
-          :src="mapsSrc"
-          width="100%"
-          height="260"
-          style="border:0"
-          loading="lazy"
-        />
-      </div>
+      <SafeMapEmbed
+        :lead-id="selected.id"
+        :lead-name="selected.name"
+        :city="selected.city"
+        :location="selected.location"
+        :maps-url="selected.mapsUrl"
+        :height="260"
+      />
 
       <UDrawer v-model:open="drawerOpen">
         <template #content>
           <div class="p-6 space-y-4">
             <h3 class="text-xl font-bold text-error">
-              {{ t('Confirmer le RDV', 'Confirm appointment', 'تأكيد الموعد') }}: {{ chosen }}
+              {{ t('Confirmer le RDV', 'Confirm appointment', 'تأكيد الموعد') }}: {{ labels[chosen] }}
             </h3>
             <input
               v-model="when"
               type="datetime-local"
-              class="rounded-md border px-3 py-2 w-full"
+              :aria-label="t('Date et heure de Casablanca', 'Casablanca date and time', 'التاريخ والوقت بتوقيت الدار البيضاء')"
+              class="rounded-md border border-default bg-default text-highlighted placeholder:text-dimmed px-3 py-2 w-full"
             >
             <p
-              v-if="!canBook"
+              v-if="staleSlotError"
+              role="alert"
+              class="text-sm text-error"
+            >
+              {{ t('Ce créneau est expiré (heure de Casablanca)', 'This slot has expired (Casablanca time)', 'انتهى وقت هذا الموعد (بتوقيت الدار البيضاء)') }}
+            </p>
+            <p
+              v-else-if="!canBook"
               class="text-sm text-error"
             >
               {{ t('Créneau futur requis', 'Future slot required', 'يلزم موعد مستقبلي') }}
@@ -156,7 +190,7 @@ function book(s: string) {
               :message="waMsg"
               :demo="isDemo"
               :label="t('Confirmer sur WhatsApp', 'Confirm on WhatsApp', 'تأكيد على واتساب')"
-              :validate="() => !!chosen && !!when && isFutureInCasablanca(when.split('T')[0] || '', when.split('T')[1] || '')"
+              :validate="validateBooking"
             />
           </div>
         </template>

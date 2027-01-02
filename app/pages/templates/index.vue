@@ -1,31 +1,33 @@
 <script setup lang="ts">
-import { leads, useBusinessSwitcher } from '~/composables/useLeads'
+const { t, language } = useLanguage()
+const { selected, select, leads, isDemo } = useBusinessSwitcher()
 
-const { language } = useLanguage()
-const { selected, select, isDemo } = useBusinessSwitcher()
-const waMsg = computed(() => '')
+useTemplateSeo(
+  () => t('Galerie de templates', 'Template gallery', 'معرض القوالب'),
+  () => t('Essayez cinq modèles de sites pour les commerces marocains.', 'Try five website templates for Moroccan businesses.', 'جرّب خمسة قوالب مواقع للمتاجر والخدمات المغربية.')
+)
 
-const t = (fr: string, en: string, ar: string) => {
-  if (language.value === 'en') return en
-  if (language.value === 'ar') return ar
-  return fr
-}
+const waMsg = computed(() => t(
+  `Bonjour, je souhaite un site pour ${selected.value.name} à ${selected.value.city}.`,
+  `Hello, I would like a website for ${selected.value.name} in ${selected.value.city}.`,
+  `مرحباً، أرغب في موقع لـ ${selected.value.name} في ${selected.value.city}.`
+))
 
 const search = ref('')
 const industry = ref('all')
 const city = ref('all')
 
 const industries = computed(() => {
-  const set = new Set(leads.map(l => l.category))
+  const set = new Set(leads.value.map(l => l.category))
   return ['all', ...Array.from(set)]
 })
 const cities = computed(() => {
-  const set = new Set(leads.map(l => l.city))
+  const set = new Set(leads.value.map(l => l.city))
   return ['all', ...Array.from(set)]
 })
 
 const filtered = computed(() => {
-  return leads.filter((l) => {
+  return leads.value.filter((l) => {
     if (industry.value !== 'all' && l.category !== industry.value) return false
     if (city.value !== 'all' && l.city !== city.value) return false
     const q = search.value.trim().toLowerCase()
@@ -38,6 +40,8 @@ function resetFilters() {
   city.value = 'all'
   search.value = ''
 }
+
+watch(leads, resetFilters)
 
 const templates = [
   { slug: 'auto-repair', title: { fr: 'Garage Auto', en: 'Auto Repair', ar: 'إصلاح السيارات' }, desc: { fr: 'Précision industrielle', en: 'Industrial precision', ar: 'دقة صناعية' }, color: 'amber' },
@@ -52,7 +56,7 @@ const cityLabel = (c: string) => c === 'all' ? t('Toutes villes', 'All cities', 
 </script>
 
 <template>
-  <div class="min-h-screen">
+  <div class="min-h-screen wrap-anywhere">
     <section class="border-b border-default py-12 px-4">
       <div class="max-w-6xl mx-auto text-center space-y-4">
         <p class="text-xs uppercase tracking-widest text-primary">
@@ -70,25 +74,28 @@ const cityLabel = (c: string) => c === 'all' ? t('Toutes villes', 'All cities', 
     <section class="py-6 px-4 bg-muted/30">
       <div class="max-w-6xl mx-auto flex flex-wrap items-center gap-3">
         <UBadge
+          class="max-w-full whitespace-normal"
           color="primary"
           variant="subtle"
         >
-          Démo interactive PixelAtlas — Aperçu personnalisé
+          {{ t('Démo interactive PixelAtlas — Aperçu personnalisé', 'Interactive PixelAtlas demo — Personalized preview', 'عرض تجريبي PixelAtlas — معاينة مخصصة') }}
         </UBadge>
         <USelect
           v-model="industry"
+          :aria-label="t('Secteur', 'Industry', 'القطاع')"
           :items="industries.map(c => ({ label: industryLabel(c), value: c }))"
-          class="w-48"
+          class="w-full sm:w-48"
         />
         <USelect
           v-model="city"
+          :aria-label="t('Ville', 'City', 'المدينة')"
           :items="cities.map(c => ({ label: cityLabel(c), value: c }))"
-          class="w-48"
+          class="w-full sm:w-48"
         />
         <input
           v-model="search"
           :placeholder="t('Rechercher...', 'Search...', 'بحث...')"
-          class="flex-1 min-w-[200px] rounded-md border px-3 py-2"
+          class="w-full sm:flex-1 sm:min-w-[200px] rounded-md border border-default bg-default text-highlighted placeholder:text-dimmed px-3 py-2"
         >
         <UButton
           size="sm"
@@ -119,7 +126,7 @@ const cityLabel = (c: string) => c === 'all' ? t('Toutes villes', 'All cities', 
             <h3 class="font-semibold text-lg">{{ tmpl.title[language] }}</h3>
             <p class="text-sm text-dimmed">{{ tmpl.desc[language] }}</p>
             <div class="mt-3 flex items-center text-primary text-sm font-medium">
-              {{ t('Voir le template →', 'View template →', 'عرض القالب →') }}
+              {{ t('Voir le template →', 'View template →', 'عرض القالب ←') }}
             </div>
           </UCard>
         </NuxtLink>
@@ -176,7 +183,7 @@ const cityLabel = (c: string) => c === 'all' ? t('Toutes villes', 'All cities', 
         <p class="font-medium">
           {{ t('Intéressé par un site comme celui-ci ?', 'Interested in a site like this?', 'مهتم بموقع مثل هذا؟') }}
         </p>
-        <div class="flex gap-2">
+        <div class="flex flex-wrap gap-2">
           <SafeWhatsAppButton
             :phone="selected.phone"
             :message="waMsg"

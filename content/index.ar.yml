@@ -14,7 +14,7 @@ hero:
       color: primary
       size: xl
       to: "mailto:pixel.4tlas@gmail.com"
-    - label: "عرض أعمالي"
+    - label: "عرض أعمالنا"
       size: xl
       color: neutral
       variant: soft
@@ -37,7 +37,7 @@ terminal:
     - segments:
         - text: "✓ الموقع مفعل: "
           style: success
-        - text: "https://votre-projet.com"
+        - text: "https://pixelatlas.online"
           style: url
 
 logos:
@@ -60,7 +60,7 @@ features:
       description: "مواقع تعريفية، متاجر إلكترونية وتطبيقات مخصصة بـ Nuxt وVue."
     - icon: i-lucide-palette
       title: "التصميم والواجهة"
-      description: "صفحات واضحة، متجاوبة ومتاحة، وفيδة لهويتك."
+      description: "صفحات واضحة، متجاوبة ومتاحة، وفية لهويتك."
     - icon: i-lucide-gauge
       title: "الأداء"
       description: "تحميل سريع، أفضل ممارسات SEO وCore Web Vitals في الأخضر."
@@ -79,13 +79,13 @@ metrics:
   title: "نهجنا"
   description: "بعض المعالم الملموسة حول طريقة عملنا."
   items:
-    - value: "3 ans"
+    - value: "3 سنوات"
       label: "خبرة"
       class: "text-success"
     - value: "20+"
       label: "مشروع تم تسليمه"
       class: "text-primary"
-    - value: "48 h"
+    - value: "48 ساعة"
       label: "للرد عليك"
       class: "text-info"
     - value: "100%"
@@ -97,6 +97,6 @@ cta:
   description: "صف لنا مشروعك في بضعة أسطر. سنرد عليك خلال 48 ساعة بتقدير أولي."
   command: "pixel.4tlas@gmail.com"
   links:
-    - label: "راسلني"
+    - label: "راسلنا"
       color: primary
       to: "mailto:pixel.4tlas@gmail.com"

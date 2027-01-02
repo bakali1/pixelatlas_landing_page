@@ -1,11 +1,14 @@
 <script setup lang="ts">
-import { useBusinessSwitcher, sanitizeLeadsArray, useImportedLeads } from '~/composables/useLeads'
+import { sanitizeLeadsArray } from '~/utils/leads'
 
-const { language } = useLanguage()
-const { selected, select, leads, resetImported } = useBusinessSwitcher()
-const t = (fr: string, en: string, ar: string) => language.value === 'en' ? en : language.value === 'ar' ? ar : fr
+const props = defineProps<{ defaultLeadId?: string }>()
+const { t } = useLanguage()
+const { selected, select, leads, hasImported, setImportedLeads, resetImported } = useBusinessSwitcher(props.defaultLeadId)
 
 const search = ref('')
+watch(leads, () => {
+  search.value = ''
+})
 const filtered = computed(() => {
   const q = search.value.trim().toLowerCase()
   if (!q) return leads.value
@@ -16,6 +19,7 @@ const fileInput = ref<HTMLInputElement | null>(null)
 const isDev = import.meta.dev
 
 function onFile(e: Event) {
+  if (!isDev) return
   const input = e.target as HTMLInputElement
   const file = input.files?.[0]
   if (!file) return
@@ -25,7 +29,7 @@ function onFile(e: Event) {
       const parsed = JSON.parse(String(reader.result))
       const sanitized = sanitizeLeadsArray(parsed)
       if (sanitized.length) {
-        useImportedLeads().value = sanitized
+        setImportedLeads(sanitized)
       }
     } catch (err) {
       console.error('Invalid JSON', err)
@@ -46,9 +50,10 @@ function onFile(e: Event) {
       class="w-full sm:w-56"
     />
     <USelect
+      :aria-label="t('Entreprise', 'Business', 'النشاط التجاري')"
       :model-value="selected.id"
       :items="filtered.map(l => ({ label: `${l.name} — ${l.city} (${l.category})`, value: l.id }))"
-      class="w-full sm:min-w-[260px] sm:w-auto"
+      class="w-full min-w-0 max-w-full sm:min-w-[260px] sm:w-auto"
       @update:model-value="select($event as string)"
     />
     <UButton
@@ -60,6 +65,7 @@ function onFile(e: Event) {
       {{ t('Importer JSON local', 'Import local JSON', 'استيراد JSON') }}
     </UButton>
     <input
+      v-if="isDev"
       ref="fileInput"
       type="file"
       accept="application/json"
@@ -67,6 +73,7 @@ function onFile(e: Event) {
       @change="onFile"
     >
     <UButton
+      v-if="hasImported"
       size="xs"
       variant="ghost"
       @click="resetImported()"
@@ -74,6 +81,7 @@ function onFile(e: Event) {
       {{ t('Réinitialiser', 'Reset', 'إعادة تعيين') }}
     </UButton>
     <UBadge
+      class="max-w-full whitespace-normal"
       color="warning"
       variant="subtle"
       size="xs"

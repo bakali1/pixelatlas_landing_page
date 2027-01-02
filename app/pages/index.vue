@@ -44,10 +44,26 @@ useSeoMeta({
   ogSiteName: 'Pixel Atlas',
   ogImage: 'https://pixelatlas.online/og-image.png',
   ogImageWidth: 1200,
-  ogImageHeight: 300,
+  ogImageHeight: 630,
   ogImageAlt: title,
   twitterImage: 'https://pixelatlas.online/og-image.png'
 })
+
+useHead(() => ({
+  script: [{
+    type: 'application/ld+json',
+    innerHTML: JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'ProfessionalService',
+      'name': 'Pixel Atlas',
+      'url': 'https://pixelatlas.online/',
+      'logo': 'https://pixelatlas.online/favicon.svg',
+      'image': 'https://pixelatlas.online/og-image.png',
+      'areaServed': 'Worldwide',
+      'description': description.value
+    })
+  }]
+}))
 
 // computed() = a value that recalculates automatically when its inputs change.
 // Here we split the title on the "\n" from the YAML file into two lines,
@@ -142,7 +158,7 @@ const { copy, copied } = useClipboard()
             color="neutral"
             variant="soft"
             :label="page.hero.headline"
-            class="rounded-full px-3 py-1.5 gap-1.5 bg-white/5 backdrop-blur-sm"
+            class="rounded-full px-3 py-1.5 gap-1.5 bg-inverted/5 backdrop-blur-sm"
           >
             <template #leading>
               <UChip

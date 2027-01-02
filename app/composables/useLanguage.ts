@@ -38,5 +38,9 @@ export function useLanguage() {
     }
   }
 
-  return { language, setLanguage, restoreLanguage }
+  function t(fr: string, en: string, ar: string) {
+    return language.value === 'en' ? en : language.value === 'ar' ? ar : fr
+  }
+
+  return { language, setLanguage, restoreLanguage, t }
 }

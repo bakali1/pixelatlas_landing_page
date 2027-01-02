@@ -1,17 +1,23 @@
 <script setup lang="ts">
-import { useBusinessSwitcher, mapsEmbedUrl } from '~/composables/useLeads'
+const { t } = useLanguage()
+const { selected, isDemo } = useBusinessSwitcher('demo-002')
 
-const { language } = useLanguage()
-const { selected, isDemo, select } = useBusinessSwitcher()
-const showMap = ref(false)
-onMounted(() => {
-  select('demo-002')
-})
-watch(() => selected.value.id, () => {
-  showMap.value = false
-})
-const t = (fr: string, en: string, ar: string) => language.value === 'en' ? en : language.value === 'ar' ? ar : fr
+useTemplateSeo(
+  () => t('Café de spécialité', 'Specialty café', 'مقهى مختص'),
+  () => t('Découvrez les boissons et pâtisseries et préparez une commande.', 'Explore drinks and pastries and prepare an order.', 'اكتشف المشروبات والحلويات وجهّز طلبك.')
+)
 
+const labels = computed<Record<string, string>>(() => ({
+  'Boissons': t('Boissons', 'Drinks', 'مشروبات'),
+  'Pâtisseries': t('Pâtisseries', 'Pastries', 'حلويات'),
+  'Brunch': t('Brunch', 'Brunch', 'فطور متأخر'),
+  'Espresso': t('Espresso', 'Espresso', 'إسبريسو'),
+  'Latte': t('Latte', 'Latte', 'لاتيه'),
+  'Cold brew': t('Cold brew', 'Cold brew', 'قهوة باردة'),
+  'Croissant': t('Croissant', 'Croissant', 'كرواسون'),
+  'Cheesecake': t('Cheesecake', 'Cheesecake', 'تشيز كيك'),
+  'Avocado toast': t('Avocado toast', 'Avocado toast', 'توست الأفوكادو')
+}))
 const menu = [
   { cat: 'Boissons', name: 'Espresso', price: 18 },
   { cat: 'Boissons', name: 'Latte', price: 28 },
@@ -25,23 +31,17 @@ const filteredMenu = computed(() => active.value === 'all' ? menu : menu.filter(
 
 const order = ref('')
 const canOrder = computed(() => order.value.trim().length > 0)
-const waMsg = computed(() => t(`Commande café pour ${selected.value.name}: ${order.value}`, `Coffee order for ${selected.value.name}: ${order.value}`, `طلب قهوة لـ ${selected.value.name}: ${order.value}`))
-const mapsSrc = computed(() => mapsEmbedUrl(selected.value.mapsUrl))
+const waMsg = computed(() => t(`Commande café pour ${selected.value.name}: ${order.value.trim()}`, `Coffee order for ${selected.value.name}: ${order.value.trim()}`, `طلب قهوة لـ ${selected.value.name}: ${order.value.trim()}`))
 const tagline = computed(() => t(`Café de spécialité & terrasse à ${selected.value.city}`, `Specialty coffee & terrace in ${selected.value.city}`, `قهوة مختصة وتراس في ${selected.value.city}`))
 </script>
 
 <template>
-  <div class="min-h-screen bg-default text-highlighted">
-    <BusinessSwitcher class="m-4" />
+  <div class="min-h-screen wrap-anywhere bg-default text-highlighted">
+    <BusinessSwitcher
+      default-lead-id="demo-002"
+      class="m-4"
+    />
     <div class="max-w-6xl mx-auto px-4 py-6">
-      <UBadge
-        color="warning"
-        variant="subtle"
-        size="xs"
-        class="mb-4"
-      >
-        Démo interactive PixelAtlas — Aperçu personnalisé
-      </UBadge>
       <header class="mb-8">
         <h1 class="text-4xl font-bold text-success">
           {{ selected.name }}
@@ -55,11 +55,11 @@ const tagline = computed(() => t(`Café de spécialité & terrasse à ${selected
       </header>
 
       <div class="grid lg:grid-cols-3 gap-6">
-        <UCard class="lg:col-span-2 bg-white">
+        <UCard class="lg:col-span-2 bg-elevated text-default">
           <h2 class="text-xl font-bold text-success mb-4">
             {{ t('Menu boissons & pâtisseries', 'Drinks & pastries', 'مشروبات وحلويات') }}
           </h2>
-          <div class="flex gap-2 mb-4">
+          <div class="flex flex-wrap gap-2 mb-4">
             <UButton
               v-for="c in ['all', 'Boissons', 'Pâtisseries', 'Brunch']"
               :key="c"
@@ -68,7 +68,7 @@ const tagline = computed(() => t(`Café de spécialité & terrasse à ${selected
               color="success"
               @click="active=c"
             >
-              {{ c==='all'? t('Tout', 'All', 'الكل') : c }}
+              {{ c==='all'? t('Tout', 'All', 'الكل') : labels[c] }}
             </UButton>
           </div>
           <div class="grid sm:grid-cols-2 gap-3">
@@ -77,13 +77,13 @@ const tagline = computed(() => t(`Café de spécialité & terrasse à ${selected
               :key="m.name"
               class="flex justify-between p-3 rounded-lg border border-default"
             >
-              <span class="font-medium">{{ m.name }}</span>
+              <span class="font-medium">{{ labels[m.name] }}</span>
               <span class="text-success font-bold">{{ m.price }} MAD</span>
             </div>
           </div>
         </UCard>
 
-        <UCard class="bg-white">
+        <UCard class="bg-elevated text-default">
           <h3 class="font-bold text-success mb-2">
             {{ t('Ambiance & terrasse', 'Ambiance & terrace', 'أجواء وتراس') }}
           </h3>
@@ -101,19 +101,19 @@ const tagline = computed(() => t(`Café de spécialité & terrasse à ${selected
               color="success"
               variant="subtle"
             >
-              Brunch
+              {{ labels.Brunch }}
             </UBadge>
             <UBadge
               color="success"
               variant="subtle"
             >
-              Terrasse
+              {{ t('Terrasse', 'Terrace', 'تراس') }}
             </UBadge>
           </div>
           <UTextarea
             v-model="order"
             :placeholder="t('Votre commande...', 'Your order...', 'طلبك...')"
-            class="mb-3"
+            class="w-full mb-3"
           />
           <p
             v-if="!canOrder"
@@ -123,6 +123,7 @@ const tagline = computed(() => t(`Café de spécialité & terrasse à ${selected
           </p>
           <SafeWhatsAppButton
             v-if="canOrder"
+            :validate="() => order.trim().length > 0"
             :phone="selected.phone"
             :message="waMsg"
             :demo="isDemo"
@@ -131,16 +132,14 @@ const tagline = computed(() => t(`Café de spécialité & terrasse à ${selected
         </UCard>
       </div>
 
-      <div class="mt-6 rounded-xl overflow-hidden border border-default">
-        <iframe
-          v-if="isDemo || showMap"
-          :src="mapsSrc"
-          width="100%"
-          height="280"
-          style="border:0"
-          loading="lazy"
-        />
-      </div>
+      <SafeMapEmbed
+        :lead-id="selected.id"
+        :lead-name="selected.name"
+        :city="selected.city"
+        :location="selected.location"
+        :maps-url="selected.mapsUrl"
+        :height="280"
+      />
     </div>
   </div>
 </template>
